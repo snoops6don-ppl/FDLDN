@@ -183,7 +183,7 @@ h1{
   grid-template-columns: 1fr;
 }
 @media (min-width: 860px){
-  .grid{ grid-template-columns: 1.25fr .75fr; align-items:start; }
+  .grid{ grid-template-columns: 1fr 1fr; align-items:start; }
 }
 
 .card{
@@ -290,97 +290,77 @@ footer a:hover{ text-decoration-color: rgba(0,0,0,.45); }
   }
 }
 
+
 /* =========================
-   Bild
+   Text / Brief
    ========================= */
-
-.hero-image-wrap{
-  position: relative;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 18px;
-  overflow: hidden;
+.eyebrow{
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(var(--accent), .9);
 }
 
+.letter{
+  padding: clamp(20px, 4vw, 36px);
+  font-size: 1.04rem;
+}
+.letter > *{ position: relative; z-index: 1; max-width: 68ch; }
+.letter h2{ margin-top: 28px; }
 
-.hero-image{
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 22px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.18);
-  object-fit: cover;
+.credits,
+.highlight{
+  margin: 18px 0 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.65);
+  border-left: 4px solid rgba(var(--accent), .7);
+}
+.highlight{ border-left-color: rgba(var(--accent2), .85); }
+.credits p, .highlight p{ margin: 0 0 4px; }
+.credits p:last-child, .highlight p:last-child{ margin-bottom: 0; }
 
-  /* subtle cinematic feel */
-  filter: saturate(1.05) contrast(1.02);
+.schedule{
+  margin: 0 0 14px;
+  padding-left: 1.2em;
+}
+.schedule li{ margin-bottom: 4px; }
+
+.signature{
+  margin-top: 22px;
+  font-style: italic;
+  font-weight: 600;
 }
 
-/* Soft fade into content below */
-.hero-image-wrap::after{
-  content:"";
-  position:absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 0;
-  height: 90px;
-  pointer-events:none;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(251,250,248,0),
-      rgba(251,250,248,.65),
-      rgba(251,250,248,1)
-    );
+/* Bankdaten neben dem QR-Code */
+.bank{
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
 }
+.bank p{ margin-bottom: 8px; }
 
+/* Inhalte über den dekorativen Card-Verläufen halten */
+.card > *{ position: relative; z-index: 1; }
 
-/* Subtle glow behind image (ties into ambient colors) */
-.hero-image-wrap::before{
-  content:"";
-  position:absolute;
-  inset: -40px 0 auto 0;
-  height: 220px;
-  pointer-events:none;
-  background:
-    radial-gradient(
-      420px 220px at 15% 40%,
-      rgba(var(--accent2),.22),
-      transparent 65%
-    ),
-    radial-gradient(
-      520px 260px at 85% 30%,
-      rgba(var(--accent),.22),
-      transparent 65%
-    );
-  filter: blur(26px);
-  opacity: .9;
+/* =========================
+   Unterseiten (Impressum / Datenschutz)
+   ========================= */
+.hero-compact{ padding: 40px 18px 8px; }
+.back{
+  color: rgba(var(--accent), .95);
+  text-decoration: none;
+  font-weight: 600;
 }
+.back:hover{ text-decoration: underline; }
 
-/* Optional: gentle reveal on scroll */
-.hero-image{
-  will-change: transform, opacity;
+/* Noch auszufüllende Angaben – gelb markiert, damit nichts vergessen wird */
+.ph{
+  background: #fff3a3;
+  padding: 0 4px;
+  border-radius: 4px;
 }
-
-@supports (animation-timeline: view()){
-  .hero-image{
-    opacity: 0;
-    transform: translateY(10px) scale(.995);
-    animation: heroImageReveal 1.2s ease forwards;
-    animation-timeline: view();
-    animation-range: entry 0% cover 25%;
-  }
-
-  @keyframes heroImageReveal{
-    to{
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-}
-
-/* Mobile tuning */
-@media (max-width: 640px){
-  .hero-image{
-    border-radius: 18px;
-  }
-}
+.letter > h2:first-child{ margin-top: 0; }
